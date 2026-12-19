@@ -1,0 +1,26 @@
+name: build
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          java-version: 17
+          distribution: temurin
+      - name: Unpack
+        run: |
+          unzip -q hitboxstyle-mod.zip
+          chmod +x hitboxstyle/gradlew
+      - name: Build
+        working-directory: hitboxstyle
+        run: ./gradlew build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hitboxstyle-jar
+          path: |
+            hitboxstyle/build/libs/*.jar
+            !hitboxstyle/build/libs/*-sources.jar
